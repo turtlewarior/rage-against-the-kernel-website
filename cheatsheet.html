@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .example {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f0f0f0;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 HTML & CSS Cheat Sheet</h1>
+
+        <div class="cheat-grid">
+            <!-- HTML BASICS -->
+            <div class="section">
+                <h2>🏗️ HTML Document Structure</h2>
+                <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Content --&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+
+            <!-- SEMANTIC HTML -->
+            <div class="section">
+                <h2>🔤 Semantic HTML Tags</h2>
+                <table>
+                    <tr>
+                        <th>Tag</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;header&gt;</code></td>
+                        <td>Page/section header</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;nav&gt;</code></td>
+                        <td>Navigation links</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;main&gt;</code></td>
+                        <td>Main content</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>Independent content</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;section&gt;</code></td>
+                        <td>Thematic grouping</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;aside&gt;</code></td>
+                        <td>Sidebar/related content</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;footer&gt;</code></td>
+                        <td>Page/section footer</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- TEXT ELEMENTS -->
+            <div class="section">
+                <h2>✏️ Text & Content Elements</h2>
+                <h3>Headings</h3>
+                <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>
+                <h3>Text Formatting</h3>
+                <ul>
+                    <li><code>&lt;p&gt;</code> - Paragraph</li>
+                    <li><code>&lt;strong&gt;</code> - Important text (bold)</li>
+                    <li><code>&lt;em&gt;</code> - Emphasized text (italic)</li>
+                    <li><code>&lt;mark&gt;</code> - Highlighted text</li>
+                    <li><code>&lt;small&gt;</code> - Smaller text</li>
+                    <li><code>&lt;code&gt;</code> - Code snippet</li>
+                    <li><code>&lt;pre&gt;</code> - Preformatted text</li>
+                    <li><code>&lt;blockquote&gt;</code> - Block quotation</li>
+                </ul>
+            </div>
+
+            <!-- LINKS & LISTS -->
+            <div class="section">
+                <h2>🔗 Links & Lists</h2>
+                <h3>Links</h3>
+                <pre>&lt;a href="url" target="_blank"&gt;Link Text&lt;/a&gt;
+&lt;a href="email@example.com"&gt;Email&lt;/a&gt;</pre>
+                <h3>Lists</h3>
+                <pre>&lt;!-- Unordered --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered --&gt;
+&lt;ol&gt;
+    &lt;li&gt;Item&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Description --&gt;
+&lt;dl&gt;
+    &lt;dt&gt;Term&lt;/dt&gt;
+    &lt;dd&gt;Definition&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+            </div>
+
+            <!-- FORMS -->
+            <div class="section">
+                <h2>📋 Forms</h2>
+                <pre>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"&gt;
+    
+    &lt;label for="msg"&gt;Message:&lt;/label&gt;
+    &lt;textarea id="msg" name="message"&gt;&lt;/textarea&gt;
+    
+    &lt;select name="option"&gt;
+        &lt;option value="1"&gt;Option 1&lt;/option&gt;
+    &lt;/select&gt;
+    
+    &lt;input type="checkbox"&gt; Check
+    &lt;input type="radio"&gt; Radio
+    &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</pre>
+            </div>
+
+            <!-- MEDIA -->
+            <div class="section">
+                <h2>🎨 Media Elements</h2>
+                <h3>Images</h3>
+                <pre>&lt;img src="image.jpg" alt="Description" 
+     width="300" height="200"&gt;</pre>
+                <h3>Video & Audio</h3>
+                <pre>&lt;video width="300" height="200" controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</pre>
+                <h3>Iframe</h3>
+                <code>&lt;iframe src="url" width="300" height="200"&gt;&lt;/iframe&gt;</code>
+            </div>
+
+            <!-- CSS SELECTORS -->
+            <div class="section">
+                <h2>🎯 CSS Selectors</h2>
+                <table>
+                    <tr>
+                        <th>Selector</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td>Element</td>
+                        <td><code>p { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Class</td>
+                        <td><code>.classname { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>ID</td>
+                        <td><code>#idname { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Attribute</td>
+                        <td><code>[type="text"] { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Descendant</td>
+                        <td><code>div p { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Child</td>
+                        <td><code>div > p { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Adjacent</td>
+                        <td><code>h1 + p { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Pseudo-class</td>
+                        <td><code>a:hover { }</code></td>
+                    </tr>
+                    <tr>
+                        <td>Multiple</td>
+                        <td><code>h1, h2, h3 { }</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- BOX MODEL -->
+            <div class="section">
+                <h2>📦 CSS Box Model</h2>
+                <pre>/* All sides */
+margin: 10px;
+padding: 10px;
+border: 1px solid black;
+
+/* Sides: top right bottom left */
+margin: 10px 20px 10px 20px;
+
+/* Shorthand: top/bottom left/right */
+padding: 10px 20px;
+
+/* Individual sides */
+margin-top: 10px;
+padding-left: 20px;</pre>
+                <div class="note">
+                    Box-sizing: <code>border-box</code> includes padding and border in width/height
+                </div>
+            </div>
+
+            <!-- DISPLAY -->
+            <div class="section">
+                <h2>🖼️ CSS Display & Layout</h2>
+                <h3>Display Values</h3>
+                <table>
+                    <tr>
+                        <th>Value</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>block</code></td>
+                        <td>Full width, new line</td>
+                    </tr>
+                    <tr>
+                        <td><code>inline</code></td>
+                        <td>Flows within text</td>
+                    </tr>
+                    <tr>
+                        <td><code>inline-block</code></td>
+                        <td>Block inside inline</td>
+                    </tr>
+                    <tr>
+                        <td><code>flex</code></td>
+                        <td>Flexible layout</td>
+                    </tr>
+                    <tr>
+                        <td><code>grid</code></td>
+                        <td>Grid layout</td>
+                    </tr>
+                    <tr>
+                        <td><code>none</code></td>
+                        <td>Hidden, no space</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- FLEXBOX -->
+            <div class="section">
+                <h2>📐 Flexbox</h2>
+                <h3>Container Properties</h3>
+                <pre>.flex-container {
+    display: flex;
+    flex-direction: row; /* row, column */
+    justify-content: center; /* center, space-between, flex-end */
+    align-items: center; /* center, flex-start, stretch */
+    gap: 10px;
+    flex-wrap: wrap;
+}</pre>
+                <h3>Item Properties</h3>
+                <pre>.flex-item {
+    flex: 1; /* grow shrink basis */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+    order: 1;
+}</pre>
+            </div>
+
+            <!-- GRID -->
+            <div class="section">
+                <h2>🔲 CSS Grid</h2>
+                <pre>.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 100px auto 100px;
+    gap: 20px;
+    grid-auto-flow: row;
+}
+
+.grid-item {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+}</pre>
+                <h3>Responsive Grid</h3>
+                <pre>grid-template-columns: repeat(auto-fit, 
+                      minmax(200px, 1fr));</pre>
+            </div>
+
+            <!-- POSITIONING -->
+            <div class="section">
+                <h2>📍 CSS Positioning</h2>
+                <table>
+                    <tr>
+                        <th>Position</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>static</code></td>
+                        <td>Default flow</td>
+                    </tr>
+                    <tr>
+                        <td><code>relative</code></td>
+                        <td>Relative to normal</td>
+                    </tr>
+                    <tr>
+                        <td><code>absolute</code></td>
+                        <td>Relative to parent</td>
+                    </tr>
+                    <tr>
+                        <td><code>fixed</code></td>
+                        <td>Relative to viewport</td>
+                    </tr>
+                    <tr>
+                        <td><code>sticky</code></td>
+                        <td>Hybrid (relative+fixed)</td>
+                    </tr>
+                </table>
+                <pre>.box {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    z-index: 10;
+}</pre>
+            </div>
+
+            <!-- COLORS & BACKGROUNDS -->
+            <div class="section">
+                <h2>🎨 Colors & Backgrounds</h2>
+                <h3>Color Formats</h3>
+                <ul>
+                    <li><code>red</code> - Named</li>
+                    <li><code>#FF0000</code> - Hex</li>
+                    <li><code>rgb(255, 0, 0)</code> - RGB</li>
+                    <li><code>rgba(255, 0, 0, 0.5)</code> - RGBA</li>
+                    <li><code>hsl(0, 100%, 50%)</code> - HSL</li>
+                </ul>
+                <h3>Backgrounds</h3>
+                <pre>.bg {
+    background-color: blue;
+    background-image: url('image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Linear gradient */
+background: linear-gradient(45deg, red, blue);
+
+/* Radial gradient */
+background: radial-gradient(circle, red, blue);</pre>
+            </div>
+
+            <!-- TEXT STYLING -->
+            <div class="section">
+                <h2>🔤 Text Styling</h2>
+                <pre>.text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold; /* 100-900, bold, normal */
+    font-style: italic;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    word-spacing: 5px;
+    text-align: center; /* left, right, justify */
+    text-decoration: underline;
+    text-transform: uppercase; /* lowercase, capitalize */
+    text-indent: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    color: #333;
+}</pre>
+            </div>
+
+            <!-- BORDERS & SHADOWS -->
+            <div class="section">
+                <h2>✨ Borders & Shadows</h2>
+                <h3>Borders</h3>
+                <pre>.box {
+    border: 2px solid black;
+    border-radius: 8px;
+    border-top: 1px dashed red;
+    
+    /* Individual */
+    border-width: 1px 2px 3px 4px;
+    border-style: solid;
+    border-color: black;
+}</pre>
+                <h3>Shadows</h3>
+                <pre>/* Box Shadow: x y blur spread color */
+box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+
+/* Text Shadow: x y blur color */
+text-shadow: 1px 1px 2px gray;</pre>
+            </div>
+
+            <!-- TRANSITIONS & ANIMATIONS -->
+            <div class="section">
+                <h2>⚡ Transitions & Animations</h2>
+                <h3>Transitions</h3>
+                <pre>.button {
+    background: blue;
+    transition: background 0.3s ease;
+}
+
+.button:hover {
+    background: darkblue;
+}
+
+/* Advanced */
+transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);</pre>
+                <h3>Animations</h3>
+                <pre>@keyframes slide {
+    0% { left: 0; }
+    50% { left: 50%; }
+    100% { left: 100%; }
+}
+
+.box {
+    animation: slide 2s infinite alternate;
+}</pre>
+            </div>
+
+            <!-- TRANSFORMS -->
+            <div class="section">
+                <h2>🔄 CSS Transforms</h2>
+                <pre>.box {
+    /* 2D Transforms */
+    transform: translate(50px, 100px);
+    transform: rotate(45deg);
+    transform: scale(1.5);
+    transform: skew(10deg, 20deg);
+    
+    /* 3D Transforms */
+    transform: translateZ(50px);
+    transform: rotateX(45deg);
+    transform: rotateY(45deg);
+    
+    /* Multiple */
+    transform: translate(50px, 100px) rotate(45deg) scale(1.5);
+    
+    /* Transform origin */
+    transform-origin: center center;
+    
+    /* Perspective */
+    perspective: 1000px;
+}</pre>
+            </div>
+
+            <!-- OPACITY & VISIBILITY -->
+            <div class="section">
+                <h2>👻 Opacity & Visibility</h2>
+                <pre>.transparent {
+    opacity: 0.5; /* 0-1 */
+}
+
+.hidden {
+    visibility: hidden; /* Takes up space */
+    display: none; /* Removes space */
+}
+
+.visible {
+    visibility: visible;
+    display: block;
+}</pre>
+            </div>
+
+            <!-- RESPONSIVE DESIGN -->
+            <div class="section">
+                <h2>📱 Responsive Design</h2>
+                <h3>Media Queries</h3>
+                <pre>/* Mobile First */
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 970px;
+    }
+}
+
+@media (orientation: landscape) {
+    body { ... }
+}
+
+@media print {
+    body { color: black; }
+}</pre>
+            </div>
+
+            <!-- PSEUDO CLASSES -->
+            <div class="section">
+                <h2>🎭 Pseudo-Classes & Elements</h2>
+                <h3>Pseudo-Classes</h3>
+                <table>
+                    <tr>
+                        <th>Selector</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>:hover</code></td>
+                        <td>Mouse over</td>
+                    </tr>
+                    <tr>
+                        <td><code>:active</code></td>
+                        <td>Being clicked</td>
+                    </tr>
+                    <tr>
+                        <td><code>:focus</code></td>
+                        <td>Has focus</td>
+                    </tr>
+                    <tr>
+                        <td><code>:first-child</code></td>
+                        <td>First child</td>
+                    </tr>
+                    <tr>
+                        <td><code>:last-child</code></td>
+                        <td>Last child</td>
+                    </tr>
+                    <tr>
+                        <td><code>:nth-child(n)</code></td>
+                        <td>Nth child</td>
+                    </tr>
+                </table>
+                <h3>Pseudo-Elements</h3>
+                <pre>p::before { content: "→"; }
+p::after { content: "←"; }
+p::first-letter { font-size: 2em; }
+p::first-line { font-weight: bold; }
+::selection { background: yellow; }</pre>
+            </div>
+
+            <!-- OVERFLOW & SIZING -->
+            <div class="section">
+                <h2>📏 Sizing & Overflow</h2>
+                <pre>.box {
+    width: 300px;
+    height: 200px;
+    min-width: 100px;
+    max-width: 500px;
+    min-height: 50px;
+    max-height: 400px;
+    
+    overflow: visible; /* hidden, scroll, auto */
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Text overflow */
+.text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</pre>
+            </div>
+
+            <!-- COMMON PATTERNS -->
+            <div class="section">
+                <h2>🎯 Common CSS Patterns</h2>
+                <h3>Centering Content</h3>
+                <pre>/* Horizontal center */
+margin: 0 auto;
+text-align: center;
+
+/* Flexbox center */
+display: flex;
+justify-content: center;
+align-items: center;
+
+/* Absolute center */
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);</pre>
+            </div>
+
+            <!-- VARIABLES & FUNCTIONS -->
+            <div class="section">
+                <h2>🧬 CSS Variables & Functions</h2>
+                <h3>CSS Variables (Custom Properties)</h3>
+                <pre>:root {
+    --primary-color: #667eea;
+    --spacing: 10px;
+    --font-main: Arial, sans-serif;
+}
+
+.element {
+    color: var(--primary-color);
+    margin: var(--spacing);
+    font-family: var(--font-main);
+}</pre>
+                <h3>Functions</h3>
+                <pre>width: calc(100% - 20px);
+background: url('image.jpg');
+content: attr(data-content);
+height: min(100%, 500px);
+width: max(50%, 300px);
+color: rgb(255, 0, 0);</pre>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="section">
+                <h2>🎞️ CSS Filters</h2>
+                <pre>.image {
+    filter: brightness(1.2);
+    filter: contrast(1.5);
+    filter: grayscale(100%);
+    filter: hue-rotate(90deg);
+    filter: invert(100%);
+    filter: opacity(50%);
+    filter: saturate(2);
+    filter: sepia(100%);
+    filter: blur(5px);
+    filter: drop-shadow(5px 5px 10px gray);
+    
+    /* Multiple */
+    filter: brightness(1.2) contrast(1.5) blur(2px);
+}</pre>
+            </div>
+
+            <!-- CURSOR & POINTER -->
+            <div class="section">
+                <h2>🖱️ Cursor & Pointer Events</h2>
+                <pre>.clickable {
+    cursor: pointer;
+}
+
+.disabled {
+    cursor: not-allowed;
+}
+
+/* Cursor values */
+cursor: auto;
+cursor: default;
+cursor: hand;
+cursor: move;
+cursor: text;
+cursor: wait;
+cursor: help;
+cursor: url('custom.cur'), auto;
+
+/* Pointer events */
+pointer-events: none;
+pointer-events: auto;</pre>
+            </div>
+
+            <!-- BEST PRACTICES -->
+            <div class="section">
+                <h2>✅ CSS Best Practices</h2>
+                <ul>
+                    <li><span class="highlight">Use semantic HTML</span> - Better meaning and SEO</li>
+                    <li><span class="highlight">Mobile-first approach</span> - Start small, scale up</li>
+                    <li><span class="highlight">DRY principle</span> - Don't repeat yourself, use variables</li>
+                    <li><span class="highlight">Minimize specificity</span> - Avoid deep nesting</li>
+                    <li><span class="highlight">Use classes over IDs</span> - IDs are hard to override</li>
+                    <li><span class="highlight">Separate concerns</span> - HTML, CSS, JS should be separate</li>
+                    <li><span class="highlight">Optimize images</span> - Compress before using</li>
+                    <li><span class="highlight">Use shorthand</span> - Less code, same results</li>
+                    <li><span class="highlight">Test browser compatibility</span> - Check across browsers</li>
+                    <li><span class="highlight">Performance matters</span> - Minimize reflows and repaints</li>
+                </ul>
+            </div>
+
+            <!-- HTML ATTRIBUTES -->
+            <div class="section">
+                <h2>📌 Common HTML Attributes</h2>
+                <table>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>class</code></td>
+                        <td>CSS class name</td>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Unique identifier</td>
+                    </tr>
+                    <tr>
+                        <td><code>style</code></td>
+                        <td>Inline CSS</td>
+                    </tr>
+                    <tr>
+                        <td><code>data-*</code></td>
+                        <td>Custom data</td>
+                    </tr>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td>Tooltip text</td>
+                    </tr>
+                    <tr>
+                        <td><code>alt</code></td>
+                        <td>Image alt text</td>
+                    </tr>
+                    <tr>
+                        <td><code>placeholder</code></td>
+                        <td>Input hint</td>
+                    </tr>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>Disable element</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- META TAGS -->
+            <div class="section">
+                <h2>🔍 Important Meta Tags</h2>
+                <pre>&lt;!-- Character encoding --&gt;
+&lt;meta charset="UTF-8"&gt;
+
+&lt;!-- Viewport for responsive --&gt;
+&lt;meta name="viewport" 
+      content="width=device-width, initial-scale=1.0"&gt;
+
+&lt;!-- SEO --&gt;
+&lt;meta name="description" content="Page description"&gt;
+&lt;meta name="keywords" content="keyword1, keyword2"&gt;
+
+&lt;!-- Social media --&gt;
+&lt;meta property="og:title" content="Title"&gt;
+&lt;meta property="og:description" content="Desc"&gt;
+&lt;meta property="og:image" content="image.jpg"&gt;
+
+&lt;!-- Theme color --&gt;
+&lt;meta name="theme-color" content="#667eea"&gt;</pre>
+            </div>
+
+            <!-- Z-INDEX & STACKING -->
+            <div class="section">
+                <h2>🔝 Z-Index & Stacking Context</h2>
+                <pre>.background {
+    position: relative;
+    z-index: 1;
+}
+
+.overlay {
+    position: fixed;
+    z-index: 999;
+}
+
+.modal {
+    position: fixed;
+    z-index: 1000;
+}</pre>
+                <div class="note">
+                    Higher z-index values appear on top. Z-index only works with positioned elements (not static).
+                </div>
+            </div>
+
+            <!-- UNITS -->
+            <div class="section">
+                <h2>📐 CSS Units</h2>
+                <h3>Absolute Units</h3>
+                <ul>
+                    <li><code>px</code> - Pixels</li>
+                    <li><code>pt</code> - Points (1pt = 1/72 inch)</li>
+                    <li><code>cm</code>, <code>mm</code>, <code>in</code> - Length units</li>
+                </ul>
+                <h3>Relative Units</h3>
+                <ul>
+                    <li><code>em</code> - Relative to element's font-size</li>
+                    <li><code>rem</code> - Relative to root font-size</li>
+                    <li><code>%</code> - Relative to parent</li>
+                    <li><code>vw</code> - Viewport width</li>
+                    <li><code>vh</code> - Viewport height</li>
+                    <li><code>vmin</code> - Min of vw/vh</li>
+                    <li><code>vmax</code> - Max of vw/vh</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>📚 HTML & CSS Cheat Sheet | Created for Quick Reference | December 2025</p>
+            <p>Bookmark this page for quick access to common HTML and CSS patterns!</p>
+        </footer>
+    </div>
+</body>
+</html>

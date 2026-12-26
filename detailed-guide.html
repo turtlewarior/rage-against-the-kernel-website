@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed HTML & CSS Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .section.html-section {
+            border-left-color: #28a745;
+        }
+
+        .section.css-section {
+            border-left-color: #007bff;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section.html-section h2 {
+            color: #28a745;
+            border-bottom-color: #28a745;
+        }
+
+        .section.css-section h2 {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+            border-left: 5px solid #667eea;
+        }
+
+        .example-box {
+            background: #f0f8ff;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .example-box h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .important strong {
+            color: #ff6b6b;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background: #f0f0f0;
+        }
+
+        .navigation {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .navigation h3 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px 5px 5px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-size: 0.95em;
+        }
+
+        .navigation a:hover {
+            background: #764ba2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        .highlight-yellow {
+            background: #ffff00;
+            padding: 2px 4px;
+        }
+
+        .highlight-green {
+            background: #90ee90;
+            padding: 2px 4px;
+        }
+
+        strong {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Complete HTML & CSS Detailed Guide</h1>
+            <p>Learn everything about HTML and CSS with in-depth explanations and examples</p>
+        </header>
+
+        <nav class="navigation">
+            <h3>Quick Navigation</h3>
+            <a href="#html-intro">HTML Basics</a>
+            <a href="#semantic">Semantic HTML</a>
+            <a href="#forms">Forms</a>
+            <a href="#css-basics">CSS Basics</a>
+            <a href="#box-model">Box Model</a>
+            <a href="#flexbox">Flexbox</a>
+            <a href="#grid">Grid</a>
+            <a href="#responsive">Responsive</a>
+        </nav>
+
+        <!-- HTML INTRODUCTION -->
+        <section id="html-intro" class="section html-section">
+            <h2>🏗️ Understanding HTML (HyperText Markup Language)</h2>
+            
+            <h3>What is HTML?</h3>
+            <p><strong>HTML</strong> is the foundation of all websites. It stands for <strong>HyperText Markup Language</strong> and is used to structure content on web pages. Think of HTML as the skeleton of a webpage - it defines WHAT content appears on the page.</p>
+
+            <h3>How Does HTML Work?</h3>
+            <p>HTML uses <strong>tags</strong> (also called elements) to tell web browsers how to display content. Tags are written in angle brackets like <code>&lt;tag&gt;</code>. Most tags have an opening tag (<code>&lt;tag&gt;</code>) and a closing tag (<code>&lt;/tag&gt;</code>).</p>
+
+            <h3>Basic HTML Document Structure</h3>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+            <p><strong>Let's break this down:</strong></p>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> - Tells the browser this is HTML5. It's the first line of every modern HTML document.</li>
+                <li><code>&lt;html&gt;</code> - The root element that wraps all other content. The <code>lang="en"</code> attribute tells the browser the page is in English.</li>
+                <li><code>&lt;head&gt;</code> - Contains metadata (data about data) that the browser needs but the user doesn't see directly.</li>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code> - Tells the browser to use UTF-8 encoding so special characters display correctly.</li>
+                <li><code>&lt;meta name="viewport"&gt;</code> - Makes the page responsive on mobile devices by telling the browser to match the device's screen width.</li>
+                <li><code>&lt;title&gt;</code> - The text that appears in the browser tab.</li>
+                <li><code>&lt;body&gt;</code> - Contains all visible content that users see on the page.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>Real World Analogy</h4>
+                <p>Think of HTML like a resume:</p>
+                <ul>
+                    <li>The document structure is the layout (sections, headings)</li>
+                    <li>The content is the text (name, experience, skills)</li>
+                    <li>CSS is the formatting (colors, fonts, spacing)</li>
+                    <li>JavaScript is the interactivity (click buttons, fill forms)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEMANTIC HTML -->
+        <section id="semantic" class="section html-section">
+            <h2>🔤 Semantic HTML Tags (Meaningful Structure)</h2>
+
+            <h3>What Does "Semantic" Mean?</h3>
+            <p><strong>Semantic</strong> means "conveying meaning." Semantic HTML uses tags that clearly describe what the content is. For example, <code>&lt;button&gt;</code> is semantic because it tells you there's a button. <code>&lt;div&gt;</code> is not semantic because it just means "a container" without describing what's inside.</p>
+
+            <h3>Why Use Semantic HTML?</h3>
+            <ul>
+                <li><strong>SEO (Search Engine Optimization)</strong> - Search engines understand your content better</li>
+                <li><strong>Accessibility</strong> - Screen readers help blind users navigate better</li>
+                <li><strong>Readability</strong> - Other developers understand your code faster</li>
+                <li><strong>Maintenance</strong> - Easier to update and modify in the future</li>
+            </ul>
+
+            <h3>Common Semantic Tags</h3>
+            <pre>&lt;header&gt;
+    &lt;nav&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt;
+        &lt;a href="/about"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h1&gt;Article Title&lt;/h1&gt;
+        &lt;p&gt;Article content...&lt;/p&gt;
+    &lt;/article&gt;
+    
+    &lt;aside&gt;
+        &lt;h2&gt;Related Links&lt;/h2&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&copy; 2025 My Website&lt;/p&gt;
+&lt;/footer&gt;</pre>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>Tag</th>
+                    <th>Purpose</th>
+                    <th>Example Use</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;header&gt;</code></td>
+                    <td>Top section of page/article</td>
+                    <td>Logo, navigation menu</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;nav&gt;</code></td>
+                    <td>Navigation links</td>
+                    <td>Menu, breadcrumbs</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;main&gt;</code></td>
+                    <td>Primary content</td>
+                    <td>The main article or page content</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;article&gt;</code></td>
+                    <td>Self-contained content</td>
+                    <td>Blog post, news item, review</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;section&gt;</code></td>
+                    <td>Thematic grouping</td>
+                    <td>Introduction, features, pricing</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;aside&gt;</code></td>
+                    <td>Related but separate content</td>
+                    <td>Sidebar, related posts, ads</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;footer&gt;</code></td>
+                    <td>Bottom of page/article</td>
+                    <td>Copyright, contact, links</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <h4>Semantic vs Non-Semantic</h4>
+                <p><strong>Non-Semantic (Bad):</strong></p>
+                <pre>&lt;div&gt;
+    &lt;div&gt;Home | About | Contact&lt;/div&gt;
+    &lt;div&gt;
+        &lt;div&gt;Article Title&lt;/div&gt;
+        &lt;div&gt;Article content...&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+                <p><strong>Semantic (Good):</strong></p>
+                <pre>&lt;header&gt;
+    &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; | &lt;a href="/"&gt;About&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;article&gt;
+    &lt;h1&gt;Article Title&lt;/h1&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+&lt;/article&gt;</pre>
+            </div>
+        </section>
+
+        <!-- FORMS EXPLAINED -->
+        <section id="forms" class="section html-section">
+            <h2>📋 HTML Forms - User Input</h2>
+
+            <h3>What Are Forms?</h3>
+            <p>Forms are how websites collect information from users. When you log in, sign up, search, or submit a message, you're using a form. Forms gather data and send it to a server for processing.</p>
+
+            <h3>Basic Form Structure</h3>
+            <pre>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="username"&gt;Username:&lt;/label&gt;
+    &lt;input type="text" id="username" name="username" required&gt;
+    
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"&gt;
+    
+    &lt;input type="submit" value="Login"&gt;
+&lt;/form&gt;</pre>
+
+            <p><strong>Form Attributes:</strong></p>
+            <ul>
+                <li><code>action</code> - The URL where the form data is sent</li>
+                <li><code>method</code> - How to send the data: GET (visible in URL) or POST (hidden)</li>
+            </ul>
+
+            <h3>Input Types (Different Data Types)</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Input Type</th>
+                    <th>What It Does</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>text</code></td>
+                    <td>Single-line text input</td>
+                    <td>Name, email (basic)</td>
+                </tr>
+                <tr>
+                    <td><code>email</code></td>
+                    <td>Email with validation</td>
+                    <td>Checks format before submitting</td>
+                </tr>
+                <tr>
+                    <td><code>password</code></td>
+                    <td>Hides characters with dots</td>
+                    <td>Passwords, sensitive data</td>
+                </tr>
+                <tr>
+                    <td><code>number</code></td>
+                    <td>Only accepts numbers</td>
+                    <td>Age, quantity, price</td>
+                </tr>
+                <tr>
+                    <td><code>date</code></td>
+                    <td>Date picker calendar</td>
+                    <td>Birthdate, appointment date</td>
+                </tr>
+                <tr>
+                    <td><code>checkbox</code></td>
+                    <td>Multiple selections allowed</td>
+                    <td>Interest options</td>
+                </tr>
+                <tr>
+                    <td><code>radio</code></td>
+                    <td>Only one selection allowed</td>
+                    <td>Gender, yes/no questions</td>
+                </tr>
+                <tr>
+                    <td><code>file</code></td>
+                    <td>Upload files</td>
+                    <td>Profile picture, document</td>
+                </tr>
+                <tr>
+                    <td><code>submit</code></td>
+                    <td>Button to send form</td>
+                    <td>Login, sign up button</td>
+                </tr>
+            </table>
+
+            <h3>Other Form Elements</h3>
+            <pre>&lt;!-- Text Area: Multiple lines of text --&gt;
+&lt;textarea name="message" rows="5" cols="40"&gt;&lt;/textarea&gt;
+
+&lt;!-- Select/Dropdown: Choose from options --&gt;
+&lt;select name="country"&gt;
+    &lt;option value="usa"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+    &lt;option value="ca"&gt;Canada&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Label: Describes input --&gt;
+&lt;label for="email"&gt;Email Address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</pre>
+
+            <p><strong>Why use labels?</strong> Labels make forms accessible and clickable. When you click the label text, it focuses the input field.</p>
+
+            <div class="important">
+                <strong>Form Best Practices:</strong>
+                <ul>
+                    <li>Always use <code>&lt;label&gt;</code> tags with <code>for</code> attribute matching input <code>id</code></li>
+                    <li>Use <code>required</code> attribute to make fields mandatory</li>
+                    <li>Use <code>placeholder</code> to show example text</li>
+                    <li>Group related fields with <code>&lt;fieldset&gt;</code></li>
+                    <li>Validate user input on the server (not just HTML)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CSS BASICS -->
+        <section id="css-basics" class="section css-section">
+            <h2>🎨 CSS Basics - Styling Your Website</h2>
+
+            <h3>What is CSS?</h3>
+            <p><strong>CSS</strong> stands for <strong>Cascading Style Sheets</strong>. While HTML defines WHAT content appears, CSS defines HOW it looks. CSS controls colors, fonts, spacing, layout, animations, and everything visual.</p>
+
+            <h3>Three Ways to Add CSS</h3>
+            
+            <p><strong>1. Inline CSS (Inside HTML tags)</strong></p>
+            <pre>&lt;p style="color: red; font-size: 18px;"&gt;Red paragraph&lt;/p&gt;</pre>
+            <p><em>❌ Avoid: Hard to maintain, lots of repetition</em></p>
+
+            <p><strong>2. Internal CSS (In &lt;head&gt;)</strong></p>
+            <pre>&lt;head&gt;
+    &lt;style&gt;
+        p {
+            color: red;
+            font-size: 18px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</pre>
+            <p><em>⚠️ OK for small projects, not ideal for large sites</em></p>
+
+            <p><strong>3. External CSS (Separate file) ✅ BEST</strong></p>
+            <pre>&lt;head&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</pre>
+            <p>Then in <code>style.css</code>:</p>
+            <pre>p {
+    color: red;
+    font-size: 18px;
+}</pre>
+            <p><em>✅ Best: Easy to maintain, reusable across pages</em></p>
+
+            <h3>CSS Syntax</h3>
+            <pre>selector {
+    property: value;
+    another-property: value;
+}</pre>
+
+            <p><strong>Example:</strong></p>
+            <pre>h1 {
+    color: blue;           /* Property: value */
+    font-size: 36px;       /* Font size */
+    text-align: center;    /* Alignment */
+    margin-bottom: 20px;   /* Space below */
+}</pre>
+
+            <h3>CSS Selectors (Targeting Elements)</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Selector</th>
+                    <th>What It Selects</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>element</code></td>
+                    <td>All elements of that type</td>
+                    <td><code>p { }</code> - all paragraphs</td>
+                </tr>
+                <tr>
+                    <td><code>.classname</code></td>
+                    <td>Elements with that class</td>
+                    <td><code>.highlight { }</code> - class="highlight"</td>
+                </tr>
+                <tr>
+                    <td><code>#idname</code></td>
+                    <td>Element with that ID (unique)</td>
+                    <td><code>#header { }</code> - id="header"</td>
+                </tr>
+                <tr>
+                    <td><code>element.class</code></td>
+                    <td>Element with that class</td>
+                    <td><code>p.special { }</code> - &lt;p class="special"&gt;</td>
+                </tr>
+                <tr>
+                    <td><code>*</code></td>
+                    <td>All elements</td>
+                    <td><code>* { }</code> - targets everything</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <h4>Selector Examples</h4>
+                <pre>&lt;!-- HTML --&gt;
+&lt;p class="intro"&gt;Introduction&lt;/p&gt;
+&lt;p&gt;Regular paragraph&lt;/p&gt;
+&lt;p class="intro"&gt;Another intro&lt;/p&gt;
+&lt;div id="header"&gt;Header&lt;/div&gt;</pre>
+                <pre>/* CSS */
+p { color: black; }           /* All paragraphs: black */
+.intro { color: blue; }       /* .intro class: blue */
+#header { color: white; }     /* #header ID: white */
+p.intro { font-weight: bold; } /* paragraphs with intro class: bold */</pre>
+            </div>
+        </section>
+
+        <!-- BOX MODEL -->
+        <section id="box-model" class="section css-section">
+            <h2>📦 The CSS Box Model (Understanding Spacing)</h2>
+
+            <h3>What is the Box Model?</h3>
+            <p>Every HTML element is a box. The CSS Box Model defines how much space an element takes up and how that space is distributed. Understanding this is crucial for layout.</p>
+
+            <h3>The Four Layers (Inside to Outside)</h3>
+            <pre>┌─────────────────────────────────────┐
+│         MARGIN (outer space)        │
+│  ┌──────────────────────────────┐   │
+│  │  BORDER (element outline)    │   │
+│  │  ┌────────────────────────┐  │   │
+│  │  │ PADDING (inner space)  │  │   │
+│  │  │ ┌──────────────────┐   │  │   │
+│  │  │ │  CONTENT (text)  │   │  │   │
+│  │  │ └──────────────────┘   │  │   │
+│  │  └────────────────────────┘  │   │
+│  └──────────────────────────────┘   │
+└─────────────────────────────────────┘</pre>
+
+            <h3>Detailed Explanation</h3>
+            <ul>
+                <li><strong>Content</strong> - The actual text, images, or other content</li>
+                <li><strong>Padding</strong> - Space INSIDE the border (between content and border). It has the same background color as the element</li>
+                <li><strong>Border</strong> - A line around the padding. You can set width, style (solid, dashed), and color</li>
+                <li><strong>Margin</strong> - Space OUTSIDE the border (between elements). It's transparent and doesn't have a color</li>
+            </ul>
+
+            <h3>Box Model Code Example</h3>
+            <pre>.box {
+    /* Content area */
+    width: 200px;
+    height: 100px;
+    
+    /* Padding: space inside */
+    padding: 20px;        /* All sides: 20px */
+    padding: 10px 20px;   /* Top/bottom: 10px, Left/right: 20px */
+    padding-top: 15px;    /* Only top: 15px */
+    
+    /* Border: outline */
+    border: 2px solid black;
+    
+    /* Margin: space outside */
+    margin: 30px;         /* All sides: 30px */
+    margin-bottom: 50px;  /* Only bottom: 50px */
+    
+    background-color: lightblue;
+}</pre>
+
+            <h3>The Confusing Part: Border-Box</h3>
+            <pre>/* Default behavior */
+.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 200 + 40 (padding) + 10 (border) = 250px */
+}
+
+/* With border-box (recommended) */
+* {
+    box-sizing: border-box;
+}
+
+.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 200px (padding and border included!) */
+}</pre>
+
+            <div class="important">
+                <strong>Pro Tip:</strong> Always use <code>box-sizing: border-box;</code> at the top of your CSS. It makes calculations much easier and more predictable.
+            </div>
+        </section>
+
+        <!-- FLEXBOX -->
+        <section id="flexbox" class="section css-section">
+            <h2>📐 Flexbox - Easy Layout (1D)</h2>
+
+            <h3>What is Flexbox?</h3>
+            <p>Flexbox is a CSS layout system that makes it easy to arrange items in rows or columns. It handles spacing, alignment, and ordering automatically. Use Flexbox when you're arranging items in <strong>one direction</strong> (row or column).</p>
+
+            <h3>Container vs Items</h3>
+            <pre>&lt;div class="flex-container"&gt;
+    &lt;div class="flex-item"&gt;Item 1&lt;/div&gt;
+    &lt;div class="flex-item"&gt;Item 2&lt;/div&gt;
+    &lt;div class="flex-item"&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+            <p>The parent <code>.flex-container</code> gets <code>display: flex;</code> and controls the layout. The children <code>.flex-item</code> elements adapt to the layout.</p>
+
+            <h3>Key Flexbox Properties</h3>
+            <pre>.flex-container {
+    display: flex;  /* Enable flexbox */
+    
+    /* Direction: row or column */
+    flex-direction: row;      /* horizontal (default) */
+    flex-direction: column;   /* vertical */
+    
+    /* Main axis alignment (depends on direction) */
+    justify-content: center;      /* center items */
+    justify-content: space-between; /* space items apart */
+    justify-content: flex-end;    /* align to end */
+    
+    /* Cross axis alignment (perpendicular to direction) */
+    align-items: center;      /* center vertically (if row) */
+    align-items: stretch;     /* stretch to fill */
+    
+    /* Space between items */
+    gap: 20px;
+    
+    /* Wrap items to next line */
+    flex-wrap: wrap;
+}</pre>
+
+            <h3>Flexbox Item Properties</h3>
+            <pre>.flex-item {
+    /* How much should this item grow? */
+    flex-grow: 1;      /* Take equal space with other items */
+    
+    /* How much should it shrink? */
+    flex-shrink: 1;    /* Shrink proportionally */
+    
+    /* Base size before growing/shrinking */
+    flex-basis: 200px; /* Base width of 200px */
+    
+    /* Shorthand for all three */
+    flex: 1;           /* flex-grow: 1, shrink: 1, basis: 0 */
+}</pre>
+
+            <div class="example-box">
+                <h4>Real-World Example: Navigation Bar</h4>
+                <pre>&lt;!-- HTML --&gt;
+&lt;nav class="navbar"&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/about"&gt;About&lt;/a&gt;
+    &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+    &lt;a href="/login"&gt;Login&lt;/a&gt;
+&lt;/nav&gt;</pre>
+                <pre>/* CSS */
+.navbar {
+    display: flex;
+    justify-content: space-around;  /* Space links evenly */
+    gap: 20px;
+    background: #333;
+    padding: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    flex: 1;  /* Each link takes equal space */
+}</pre>
+            </div>
+
+            <h3>Justify-Content vs Align-Items</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>If flex-direction is row</th>
+                    <th>justify-content</th>
+                    <th>align-items</th>
+                </tr>
+                <tr>
+                    <td>Controls spacing</td>
+                    <td>Horizontal (left-right)</td>
+                    <td>Vertical (top-bottom)</td>
+                </tr>
+                <tr>
+                    <th>If flex-direction is column</th>
+                    <th>justify-content</th>
+                    <th>align-items</th>
+                </tr>
+                <tr>
+                    <td>Controls spacing</td>
+                    <td>Vertical (top-bottom)</td>
+                    <td>Horizontal (left-right)</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- GRID -->
+        <section id="grid" class="section css-section">
+            <h2>🔲 CSS Grid - Advanced Layout (2D)</h2>
+
+            <h3>What is Grid?</h3>
+            <p>CSS Grid is a layout system for arranging items in <strong>rows AND columns</strong> (2D). Use Grid when you need a more complex layout, like a magazine or dashboard. Grid is more powerful but also more complex than Flexbox.</p>
+
+            <h3>Grid Container and Items</h3>
+            <pre>&lt;div class="grid-container"&gt;
+    &lt;div class="grid-item"&gt;1&lt;/div&gt;
+    &lt;div class="grid-item"&gt;2&lt;/div&gt;
+    &lt;div class="grid-item"&gt;3&lt;/div&gt;
+    &lt;div class="grid-item"&gt;4&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+            <h3>Key Grid Properties (Container)</h3>
+            <pre>.grid-container {
+    display: grid;  /* Enable grid */
+    
+    /* Define columns (3 equal columns) */
+    grid-template-columns: 1fr 1fr 1fr;
+    
+    /* Or use repeat function */
+    grid-template-columns: repeat(3, 1fr);
+    
+    /* Define rows */
+    grid-template-rows: 100px 200px 100px;
+    
+    /* Space between items */
+    gap: 20px;
+    gap: 20px 10px;  /* Vertical and horizontal */
+}</pre>
+
+            <h3>FR Unit (Fraction)</h3>
+            <p><code>fr</code> stands for "fraction" and represents available space. <code>1fr 2fr 1fr</code> means the middle column takes twice as much space as the side columns.</p>
+
+            <h3>Grid Item Properties</h3>
+            <pre>.grid-item {
+    /* Span multiple columns */
+    grid-column: 1 / 3;    /* Start at column 1, end at column 3 */
+    grid-column: span 2;   /* Span 2 columns */
+    
+    /* Span multiple rows */
+    grid-row: 1 / 3;       /* Start at row 1, end at row 3 */
+}</pre>
+
+            <div class="example-box">
+                <h4>Dashboard Layout Example</h4>
+                <pre>&lt;!-- HTML --&gt;
+&lt;div class="dashboard"&gt;
+    &lt;div class="sidebar"&gt;Sidebar&lt;/div&gt;
+    &lt;div class="header"&gt;Header&lt;/div&gt;
+    &lt;div class="main"&gt;Main&lt;/div&gt;
+    &lt;div class="footer"&gt;Footer&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <pre>/* CSS */
+.dashboard {
+    display: grid;
+    grid-template-columns: 200px 1fr;  /* Sidebar 200px, main takes rest */
+    grid-template-rows: 80px 1fr 60px;  /* Header, main, footer */
+    gap: 20px;
+    min-height: 100vh;
+}
+
+.sidebar { grid-row: 1 / 4; }  /* Sidebar spans all rows */
+.header { grid-column: 2; }     /* Header in 2nd column */
+.main { grid-column: 2; }       /* Main in 2nd column */
+.footer { grid-column: 1 / 3; } /* Footer spans both columns */</pre>
+            </div>
+
+            <h3>Responsive Grid (Auto-Fit)</h3>
+            <pre>.responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}</pre>
+            <p>This creates as many columns as fit in the container, with a minimum width of 250px. Perfect for product grids!</p>
+        </section>
+
+        <!-- RESPONSIVE DESIGN -->
+        <section id="responsive" class="section css-section">
+            <h2>📱 Responsive Design (Mobile-Friendly)</h2>
+
+            <h3>What is Responsive Design?</h3>
+            <p>Responsive design means your website looks good and works well on all devices - phones, tablets, laptops, and desktops. Instead of creating separate versions of your site, you use CSS to adapt the same site to different screen sizes.</p>
+
+            <h3>Mobile-First Approach</h3>
+            <p>Start by designing for mobile (smallest screen), then add more features for larger screens. This is the modern approach.</p>
+
+            <pre>/* Mobile (default) */
+.container {
+    width: 100%;
+    flex-direction: column;
+}
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+        flex-direction: row;
+    }
+}
+
+/* Desktop (992px and up) */
+@media (min-width: 992px) {
+    .container {
+        width: 970px;
+    }
+}</pre>
+
+            <h3>Viewport Meta Tag (Required for Mobile)</h3>
+            <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+            <p>This MUST be in your <code>&lt;head&gt;</code> tag or your site won't work properly on mobile.</p>
+
+            <h3>Common Breakpoints (Industry Standard)</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Device</th>
+                    <th>Screen Width</th>
+                    <th>Breakpoint</th>
+                </tr>
+                <tr>
+                    <td>Mobile</td>
+                    <td>Less than 768px</td>
+                    <td>Default (no query)</td>
+                </tr>
+                <tr>
+                    <td>Tablet</td>
+                    <td>768px to 991px</td>
+                    <td>@media (min-width: 768px)</td>
+                </tr>
+                <tr>
+                    <td>Desktop</td>
+                    <td>992px and up</td>
+                    <td>@media (min-width: 992px)</td>
+                </tr>
+                <tr>
+                    <td>Large Desktop</td>
+                    <td>1200px and up</td>
+                    <td>@media (min-width: 1200px)</td>
+                </tr>
+            </table>
+
+            <h3>Responsive Images</h3>
+            <pre>/* Images respond to container width */
+img {
+    width: 100%;
+    height: auto;  /* Keep aspect ratio */
+}
+
+/* Hide on mobile, show on desktop */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-only {
+        display: none;
+    }
+}</pre>
+
+            <h3>Flexible Grid Columns</h3>
+            <pre>.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;  /* 1 column on mobile */
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 columns on tablet */
+    }
+}
+
+@media (min-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);  /* 4 columns on desktop */
+    }
+}</pre>
+
+            <div class="important">
+                <strong>Mobile-First Principle:</strong>
+                <ul>
+                    <li>Write base CSS for mobile phones</li>
+                    <li>Use @media queries to add features for larger screens</li>
+                    <li>This approach is cleaner and more maintainable</li>
+                    <li>Mobile users are growing, so prioritize them!</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- POSITIONING -->
+        <section class="section css-section">
+            <h2>📍 CSS Positioning</h2>
+
+            <h3>Position Property Values</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Value</th>
+                    <th>How It Works</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><code>static</code></td>
+                    <td>Default. Element flows normally in document</td>
+                    <td>Normal page flow</td>
+                </tr>
+                <tr>
+                    <td><code>relative</code></td>
+                    <td>Position relative to its normal position</td>
+                    <td>Slightly offset elements</td>
+                </tr>
+                <tr>
+                    <td><code>absolute</code></td>
+                    <td>Position relative to nearest positioned parent</td>
+                    <td>Overlays, modals, tooltips</td>
+                </tr>
+                <tr>
+                    <td><code>fixed</code></td>
+                    <td>Position relative to viewport (doesn't scroll)</td>
+                    <td>Sticky header, floating button</td>
+                </tr>
+                <tr>
+                    <td><code>sticky</code></td>
+                    <td>Normal flow until it would scroll off-screen, then sticks</td>
+                    <td>Table headers, section headings</td>
+                </tr>
+            </table>
+
+            <h3>Position Examples</h3>
+            <pre>/* Fixed navigation that stays at top */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;  /* Stay above other elements */
+}
+
+/* Centered modal overlay */
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* Center it */
+    z-index: 1000;
+}
+
+/* Badge on image */
+.image-container {
+    position: relative;  /* Create positioning context */
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;  /* Top-right corner */
+    background: red;
+    color: white;
+}</pre>
+        </section>
+
+        <!-- COLORS AND GRADIENTS -->
+        <section class="section css-section">
+            <h2>🎨 Colors and Gradients</h2>
+
+            <h3>Color Formats in CSS</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Format</th>
+                    <th>Example</th>
+                    <th>When to Use</th>
+                </tr>
+                <tr>
+                    <td>Named Colors</td>
+                    <td><code>red</code>, <code>blue</code>, <code>lightgray</code></td>
+                    <td>Simple, easy to read</td>
+                </tr>
+                <tr>
+                    <td>Hex (Hexadecimal)</td>
+                    <td><code>#FF0000</code> (red)</td>
+                    <td>Most popular, 16+ million colors</td>
+                </tr>
+                <tr>
+                    <td>RGB</td>
+                    <td><code>rgb(255, 0, 0)</code> (red)</td>
+                    <td>Numeric control</td>
+                </tr>
+                <tr>
+                    <td>RGBA</td>
+                    <td><code>rgba(255, 0, 0, 0.5)</code> (semi-transparent red)</td>
+                    <td>Transparency needed</td>
+                </tr>
+                <tr>
+                    <td>HSL</td>
+                    <td><code>hsl(0, 100%, 50%)</code> (red)</td>
+                    <td>Human-friendly: Hue, Saturation, Lightness</td>
+                </tr>
+            </table>
+
+            <h3>Linear Gradients (Color transitions)</h3>
+            <pre>/* Simple gradient left to right */
+background: linear-gradient(to right, red, blue);
+
+/* Angled gradient */
+background: linear-gradient(45deg, red, blue);
+
+/* Multiple colors */
+background: linear-gradient(to right, red, yellow, green, blue);
+
+/* With specific color stops */
+background: linear-gradient(to right, 
+    red 0%, 
+    yellow 50%, 
+    blue 100%);
+</pre>
+
+            <h3>Radial Gradients (From center)</h3>
+            <pre>/* Circle gradient */
+background: radial-gradient(circle, red, blue);
+
+/* Ellipse gradient */
+background: radial-gradient(ellipse, red, blue);
+
+/* With specific size and colors */
+background: radial-gradient(circle at center, red 0%, blue 100%);</pre>
+        </section>
+
+        <!-- TRANSITIONS AND ANIMATIONS -->
+        <section class="section css-section">
+            <h2>⚡ Transitions and Animations</h2>
+
+            <h3>Transitions (Smooth Changes)</h3>
+            <p>Transitions smoothly animate changes between CSS values. They make your site feel more polished and responsive.</p>
+
+            <pre>button {
+    background: blue;
+    color: white;
+    
+    /* Transition: property duration timing-function delay */
+    transition: background 0.3s ease;
+    /* Could also do: transition: all 0.3s ease; */
+}
+
+button:hover {
+    background: darkblue;  /* Smoothly changes from blue to darkblue */
+}</pre>
+
+            <p><strong>Timing Functions:</strong></p>
+            <ul>
+                <li><code>linear</code> - Constant speed</li>
+                <li><code>ease</code> - Slow start, fast middle, slow end (natural)</li>
+                <li><code>ease-in</code> - Starts slow, ends fast</li>
+                <li><code>ease-out</code> - Starts fast, ends slow</li>
+                <li><code>ease-in-out</code> - Slow start and end, fast middle</li>
+            </ul>
+
+            <h3>Animations (Complex Motion)</h3>
+            <p>Animations are more powerful than transitions. You define multiple keyframes (steps) and the animation plays them in sequence.</p>
+
+            <pre>/* Define animation */
+@keyframes slide {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        left: 100px;
+    }
+}
+
+/* Use animation */
+.box {
+    animation: slide 2s ease-in-out infinite;
+    /* animation-name duration timing repeat-count */
+}</pre>
+
+            <p><strong>Animation Properties:</strong></p>
+            <ul>
+                <li><code>animation-name</code> - Which @keyframes to use</li>
+                <li><code>animation-duration</code> - How long it takes (e.g., 2s)</li>
+                <li><code>animation-timing-function</code> - Speed curve (ease, linear, etc.)</li>
+                <li><code>animation-delay</code> - Wait before starting</li>
+                <li><code>animation-iteration-count</code> - How many times (or infinite)</li>
+                <li><code>animation-direction</code> - forward, backward, alternate</li>
+            </ul>
+        </section>
+
+        <!-- TRANSFORMS -->
+        <section class="section css-section">
+            <h2>🔄 CSS Transforms</h2>
+
+            <h3>What Are Transforms?</h3>
+            <p>Transforms change how an element is displayed without affecting the document flow. You can rotate, scale, skew, or move elements.</p>
+
+            <h3>2D Transforms</h3>
+            <pre>.box {
+    /* Move element */
+    transform: translate(50px, 100px);  /* x, y */
+    
+    /* Rotate element */
+    transform: rotate(45deg);
+    
+    /* Scale (enlarge/shrink) */
+    transform: scale(1.5);  /* 150% size */
+    
+    /* Skew element */
+    transform: skew(10deg, 20deg);
+    
+    /* Multiple transforms */
+    transform: translate(50px, 100px) rotate(45deg) scale(1.5);
+}</pre>
+
+            <h3>3D Transforms</h3>
+            <pre>.box {
+    /* Add depth to page */
+    perspective: 1000px;
+    
+    /* Move in 3D space */
+    transform: translateZ(50px);
+    
+    /* Rotate in 3D */
+    transform: rotateX(45deg);   /* Around x-axis */
+    transform: rotateY(45deg);   /* Around y-axis */
+    transform: rotateZ(45deg);   /* Around z-axis */
+}</pre>
+
+            <h3>Transform Origin</h3>
+            <pre>.box {
+    /* Change point of rotation */
+    transform-origin: center center;    /* Center (default) */
+    transform-origin: top left;         /* Top-left corner */
+    transform-origin: 100% 0;           /* Top-right corner */
+    
+    transform: rotate(45deg);  /* Now rotates around that origin */
+}</pre>
+        </section>
+
+        <footer>
+            <h3>Keep Learning!</h3>
+            <p>HTML and CSS are the foundations of web development. Master these fundamentals and you'll be able to build amazing websites.</p>
+            <p><strong>Next Steps:</strong> Learn JavaScript to add interactivity, then explore frameworks like React or Vue.js</p>
+            <p>&copy; 2025 - HTML & CSS Detailed Guide</p>
+        </footer>
+    </div>
+</body>
+</html>
